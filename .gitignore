@@ -1,0 +1,14 @@
+node_modules/
+server/node_modules/
+dist/
+build/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.cache/
+.tmp/
+coverage/
+*.tsbuildinfo

@@ -1,0 +1,350 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Variables pastel Melanie ===== */
+:root{
+  --bg:#fff7fb; --ink:#1a0f1f; --petal:#f7f2f9;
+  --glass:rgba(255,255,255,.08);
+  --card:#ffc6d9; --cta:#ff9ec2;
+  --accent:#ff7ad9; --mint:#b8ffea;
+}
+
+/* ===== Fondo general “aestetik” ===== */
+html,body,#root{height:100%}
+body{
+  margin:0;
+  color:var(--petal);
+  background:
+    radial-gradient(40% 40% at 10% 10%, rgba(255,158,194,.25), transparent 60%),
+    radial-gradient(35% 35% at 90% 20%, rgba(255,119,170,.15), transparent 60%),
+    radial-gradient(30% 30% at 30% 90%, rgba(255,198,217,.25), transparent 60%),
+    linear-gradient(190deg, #18121f 10%, #0b0911 90%);
+  font-family:'Quicksand',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+
+/* ===== Componentes (Tailwind) ===== */
+@layer components{
+  .btn-kawaii{
+    @apply px-5 py-3 rounded-chubby font-semibold shadow-plush active:scale-95 transition;
+    background-image:linear-gradient(135deg, var(--accent) 0%, #b069ff 60%, #76fff7 120%);
+    color:#1a0f1f;
+  }
+  .btn-kawaii:hover{ filter:brightness(1.03); }
+
+  .btn-kawaii.subtle{
+    @apply px-4 py-2 rounded-chubby border border-white/30 text-white/90;
+    background:rgba(255,255,255,.08); box-shadow:none;
+  }
+
+  .card-kawaii{
+    @apply bg-white/10 backdrop-blur border border-white/30 rounded-chubby shadow-plush;
+    background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+  }
+
+  .input-kawaii{
+    @apply w-full rounded-chubby px-4 py-3 border transition focus:outline-none focus:ring-4;
+    background:rgba(255,255,255,.85); color:#1a0f1f;
+    border-color:rgba(255,255,255,.35);
+    @apply focus:ring-pink-300/30;
+  }
+
+  .chip{ @apply px-3 py-1 rounded-full text-xs border; background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.25) }
+
+  .countdown-box{ @apply rounded-xl p-2 text-center bg-black/40 ring-1 ring-white/15 }
+
+  .sparkle{
+    position:absolute; right:8px; top:8px; width:8px; height:8px; border-radius:9999px;
+    background:var(--mint); box-shadow:0 0 12px var(--mint),0 0 24px rgba(255,255,255,.6);
+    opacity:0; transform:translateY(-6px) scale(.7); transition:.35s;
+  }
+  .selectable:active{ transform:scale(.98) }
+  .selected .sparkle{ opacity:1; transform:translateY(0) scale(1) }
+}
+
+/* Compatibilidad con tus nombres previos */
+.bg-kawaiiPink{ background-color: rgba(255,198,217,.70) }
+.bg-kawaiiPink\/70{ background-color: rgba(255,198,217,.70) }
+.border-kawaiiRose\/40{ border-color: rgba(255,119,170,.40) }
+.text-petal{ color: var(--petal) }
+.bg-ink{ background: var(--ink) }
+
+@keyframes floatIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.animate-float{ animation:floatIn .35s ease both }
+/* ====== Fix de contraste para el login ====== */
+
+/* Glass más sólido y con borde/halo */
+.glass-strong{
+  /* si ya usas card-kawaii, esto se suma */
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.12));
+  border: 1px solid rgba(255,255,255,.28);
+  box-shadow:
+    0 20px 55px rgba(0,0,0,.55),
+    0 0 0 1px rgba(255,255,255,.08),
+    0 0 30px rgba(255,122,217,.25); /* glow rosa */
+}
+
+/* Títulos y subtítulos más legibles */
+.login-title{
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0,0,0,.35);
+}
+.login-subtitle{
+  color: rgba(255,255,255,.82);
+}
+
+/* Inputs claros (texto oscuro) */
+.input-kawaii{
+  background: rgba(255,255,255,.95);   /* antes .85 */
+  color: #1a0f1f;
+  border-color: rgba(0,0,0,.08);
+}
+.input-kawaii::placeholder{
+  color: #737373; opacity: .95;
+}
+
+/* Botón con más presencia y borde interno sutil */
+.btn-kawaii{
+  height: 48px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.35),
+    0 12px 20px rgba(0,0,0,.35);
+}
+.btn-kawaii:hover{ transform: translateY(-1px); }
+
+/* Badge superior (tu “Maye ♥”) más nítido */
+.login-badge{
+  background: linear-gradient(135deg, var(--accent), #b069ff 60%, #76fff7 120%);
+  color:#1a0f1f;
+  box-shadow:
+    0 8px 22px rgba(0,0,0,.45),
+    0 0 0 1px rgba(255,255,255,.35);
+}
+
+/* Suaviza el fondo: menos manchas oscuras en el centro del card */
+.page-vignette{
+  background:
+    radial-gradient(28rem 18rem at 15% 12%, rgba(255,158,194,.18), transparent 60%),
+    radial-gradient(25rem 16rem at 85% 25%, rgba(255,119,170,.12), transparent 60%),
+    radial-gradient(22rem 14rem at 30% 85%, rgba(255,198,217,.18), transparent 60%),
+    linear-gradient(190deg, #1a1422 10%, #0b0911 90%);
+}
+
+/* Si tu texto dentro del card quedó gris por utilidades, fuerza blanco */
+.login-card *{ color: inherit }
+
+/* === Fix input: color visible + caret rosa === */
+.input-kawaii,
+.input-kawaii:focus {
+  color: #1a0f1f !important;      /* texto oscuro siempre visible */
+  caret-color: var(--accent);      /* cursor rosita */
+}
+.input-kawaii::placeholder { color: #6b6b6b; opacity: .95; }
+
+/* === Tema rosa bonito uwu === */
+:root{
+  --accent: #ff8bd5;     /* rosa principal */
+  --cta:    #ff9ad5;     /* rosa botón */
+  --mint:   #b8ffea;     /* mint de brillos */
+}
+
+/* Botón degradé pastel (usa los nuevos tonos) */
+.btn-kawaii{
+  background-image: linear-gradient(135deg, var(--accent) 0%, #b069ff 58%, #ffd1f1 120%);
+}
+
+/* Badge del login a juego */
+.login-badge{
+  background: linear-gradient(135deg, var(--accent), #b069ff 60%, #ffd1f1 120%);
+}
+
+/* ===== Confetti para el cumpleaños ===== */
+@keyframes fall {
+  0% { transform: translateY(-60vh) rotate(0deg); opacity: 0; }
+  10%{ opacity: 1; }
+  100% { transform: translateY(60vh) rotate(360deg); opacity: 0; }
+}
+.confetti {
+  position: relative;
+  overflow: hidden;
+}
+.confetti::before,
+.confetti::after {
+  content: "🎀 ✨ 💖 🎉 💝 ✨ 🌸";
+  position: absolute;
+  left: 0; right: 0;
+  text-align: center;
+  font-size: 20px;
+  animation: fall 3.5s linear infinite;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.2));
+}
+.confetti::after {
+  animation-delay: 1.2s;
+  font-size: 18px;
+}
+
+/* ========= FORCE LIGHT THEME OVERRIDES ========= */
+
+/* Fondo menta claro y texto oscuro global */
+body{
+  background:
+    radial-gradient(38rem 24rem at 12% 15%, rgba(255,173,216,.35), transparent 60%),
+    radial-gradient(36rem 22rem at 88% 20%, rgba(255,192,229,.30), transparent 60%),
+    radial-gradient(32rem 20rem at 25% 88%, rgba(184,255,234,.45), transparent 60%),
+    linear-gradient(180deg, #effff6 0%, #e9fff3 100%) !important;
+  color: #2f2440 !important; /* var(--ink) */
+}
+
+/* Tarjetas claras (si alguna quedó oscura) */
+.card-kawaii{
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.88)) !important;
+  border: 1px solid rgba(255,136,213,.25) !important;
+  box-shadow: 0 14px 30px rgba(0,0,0,.18) !important;
+}
+
+/* Texto dentro de tarjetas: SIEMPRE visible */
+/* Sombra suave y difusa para las cards */
+.card-kawaii{
+  box-shadow:
+    0 10px 25px rgba(0,0,0,.08),
+    0 4px 10px rgba(255,136,213,.20) !important;
+}
+
+
+/* Inputs blancos, texto oscuro, placeholder gris */
+.input-kawaii{
+  background: #fff !important;
+  color: #2f2440 !important;
+  border-color: rgba(47,36,64,.12) !important;
+}
+.input-kawaii::placeholder{ color:#6b6b6b !important; opacity:.95 !important; }
+
+/* Cajas del countdown en claro */
+.countdown-box{
+  background:#fff !important;
+  border: 1px solid rgba(47,36,64,.12) !important;
+  color:#2f2440 !important;
+}
+
+/* Botón degradé rosa (por si otro estilo lo tapa) */
+.btn-kawaii{
+  color:#1a0f1f !important;
+  background-image: linear-gradient(135deg, #ff8bd5 0%, #b069ff 58%, #ffd1f1 120%) !important;
+}
+
+/* Títulos rosita */
+.text-petal, h1,h2,h3{
+  color:#5a3a74 !important;
+}
+
+/* Fondo menta + brumas rosas más suave */
+body{
+  background:
+    radial-gradient(30rem 18rem at 20% 20%, rgba(255,173,216,.35), transparent 60%),
+    radial-gradient(28rem 16rem at 80% 30%, rgba(255,192,229,.25), transparent 60%),
+    radial-gradient(40rem 22rem at 40% 90%, rgba(184,255,234,.35), transparent 60%),
+    linear-gradient(180deg, #fafffd 0%, #eafff3 100%) !important;
+  color: #2f2440 !important;
+}
+/* Encabezados con toque dulce */
+h3, .font-display{
+  font-weight: 700;
+  letter-spacing: .3px;
+  color: #b069ff !important; /* lavanda suave */
+  text-shadow: 0 1px 3px rgba(255,255,255,.7);
+}
+
+/* === Tema kawaii rosita brillante (solo dentro de .uwu-theme) === */
+.uwu-theme {
+  --uwu-rose: #ff8bd5;
+  --uwu-rose-200: #ffc7e9;
+  --uwu-rose-300: #ffb0df;
+  --uwu-violet: #b069ff;
+}
+
+/* Tarjetas */
+.uwu-theme .card-kawaii{
+  position: relative;
+  border-radius: 1.25rem; /* por si no lo trae */
+  box-shadow:
+    0 0 0 1.5px rgba(255,139,213,.75),
+    0 12px 28px rgba(255,160,210,.28),
+    0 0 34px rgba(255,160,210,.45);
+}
+.uwu-theme .card-kawaii::before{
+  content:"";
+  position:absolute; inset:-2px;
+  border-radius: inherit;
+  pointer-events: none;
+  /* halo con brillo pastel */
+  background:
+    conic-gradient(from 180deg,
+      rgba(255,139,213,.45),
+      rgba(176,105,255,.35),
+      rgba(255,139,213,.45));
+  filter: blur(10px);
+  opacity:.9;
+  z-index:-1;
+}
+
+/* Inputs */
+.uwu-theme .input-kawaii{
+  border-radius: 1.1rem;
+  background: rgba(255,255,255,.88);
+  box-shadow:
+    inset 0 2px 6px rgba(0,0,0,.03),
+    0 0 0 1.5px rgba(255,139,213,.75),
+    0 0 22px rgba(255,160,210,.35);
+  outline: none;
+}
+.uwu-theme .input-kawaii:focus{
+  box-shadow:
+    inset 0 2px 6px rgba(0,0,0,.03),
+    0 0 0 2px var(--uwu-rose),
+    0 0 26px rgba(255,160,210,.55);
+}
+
+/* Botones */
+.uwu-theme .btn-kawaii{
+  border-radius: 1.2rem;
+  background-image: linear-gradient(135deg, var(--uwu-rose), var(--uwu-violet));
+  color: #fff;
+  box-shadow:
+    0 8px 18px rgba(255,160,210,.38),
+    0 0 0 1.5px rgba(255,139,213,.75);
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+}
+.uwu-theme .btn-kawaii:hover{
+  filter: brightness(1.05);
+  box-shadow:
+    0 10px 22px rgba(255,160,210,.55),
+    0 0 0 2px rgba(255,139,213,.9);
+}
+.uwu-theme .btn-kawaii:active{ transform: scale(.98); }
+
+/* Variante sutil de botón (ya la usas como .subtle) */
+.uwu-theme .btn-kawaii.subtle{
+  background: #fff;
+  color: #cc4ea4;
+  box-shadow:
+    0 0 0 1.5px rgba(255,139,213,.7),
+    0 8px 16px rgba(255,160,210,.20);
+}
+
+/* Chips/contadores cajitas */
+.uwu-theme .chip,
+.uwu-theme .countdown-box{
+  background: rgba(255,255,255,.9);
+  box-shadow:
+    0 0 0 1.5px rgba(255,139,213,.7),
+    0 6px 14px rgba(255,160,210,.25);
+  border-radius: 999px; /* chip */
+}
+.uwu-theme .countdown-box{ border-radius: .9rem; } /* cajitas del contador */
+
+/* Tip extra: si alguien usa "reduced motion" desactiva brillos fuertes */
+@media (prefers-reduced-motion: reduce){
+  .uwu-theme .card-kawaii::before{ filter: blur(6px); opacity:.6; }
+}
